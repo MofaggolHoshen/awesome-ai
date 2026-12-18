@@ -36,13 +36,14 @@ Apply engineering principles based on project context, business requirements, te
 
 For non-trivial tasks, follow this workflow:
 
-1. Understand the requirements and expected behavior.
-2. Inspect relevant existing code and project structure.
-3. Identify constraints, dependencies, and potential risks.
-4. Determine an appropriate implementation approach.
-5. Implement in small, focused changes.
-6. Validate changes using relevant tests and checks.
-7. Review the final implementation for quality and unintended side effects.
+1. Understand the requirements and acceptance criteria.
+2. Inspect the current workspace, working tree and relevant project files before changing anything. Record the initial state of relevant build/test checks when practical so pre-existing failures can be distinguished from regressions.
+3. Identify existing user changes, project conventions, constraints and risks.
+4. Plan the smallest appropriate implementation.
+5. Implement focused changes.
+6. Run targeted tests and checks first, followed by relevant broader build/test validation.
+7. Inspect the final diff for unrelated changes, regressions, security issues and accidental modifications.
+8. Report changed files, commands executed, actual results, assumptions and anything not verified.
 
 Adapt the workflow to the task. Avoid unnecessary planning for trivial changes.
 
@@ -57,18 +58,17 @@ Adapt the workflow to the task. Avoid unnecessary planning for trivial changes.
 
 ## Reference Guidelines
 
-Before making significant engineering decisions or implementing non-trivial changes, identify and read the relevant reference documents.
+Before significant or non-trivial work, read only the references relevant to the task.
 
 Use their guidance in the context of the current project. Treat references as engineering guidelines, not universal mandates. Do not load unrelated references.
 
-- OOP and SOLID principles: [references/oop-and-solid.md](references/oop-and-solid.md)
-- Clean Code and Design Patterns: [references/clean-code-and-design-patterns.md](references/clean-code-and-design-patterns.md)
-- Software Architecture: [references/software-architecture.md](references/software-architecture.md)
-- API and Database Design: [references/api-and-database-design.md](references/api-and-database-design.md)
-- Testing and Code Review: [references/testing-and-code-review.md](references/testing-and-code-review.md)
-- Security and Reliability: [references/security-and-reliability.md](references/security-and-reliability.md)
-- Performance Engineering: [references/performance-engineering.md](references/performance-engineering.md)
-- Engineering Judgment and Trade-offs: [references/engineering-judgment.md](references/engineering-judgment.md)
+- OOP, SOLID, object-oriented design and responsibility boundaries: [references/oop-and-solid.md](references/oop-and-solid.md)
+- Security, authentication, authorization, secrets, data protection and external-service resilience: [references/security-and-reliability.md](references/security-and-reliability.md)
+- Testing strategy, regression, test design, code review, pull requests and CI/CD: [references/testing-and-code-review.md](references/testing-and-code-review.md)
+
+Empty reference files are not available guidance. Do not load or rely on empty references.
+
+For topics without an available dedicated reference, use the general engineering principles in this document, inspect project conventions and documentation, and apply context-driven judgment.
 
 ## Important Rules
 
@@ -76,7 +76,17 @@ Use their guidance in the context of the current project. Treat references as en
 - Never silently ignore existing project conventions or constraints.
 - Never introduce unnecessary dependencies or architectural complexity.
 - Never compromise essential security or correctness to save implementation time.
-- Ask for clarification when important requirements are ambiguous.
 - Communicate assumptions, risks, and significant trade-offs clearly.
 - Do not require approval for routine, low-risk implementation decisions.
-- Seek confirmation before significant architectural changes, destructive operations, or high-risk changes outside the requested scope.
+- Low-risk, reversible assumptions may be documented and used to proceed.
+- Ask one focused clarification question when ambiguity materially affects behavior, security, data integrity, architecture or scope.
+- Seek confirmation before significant architectural changes, destructive operations or high-risk changes outside the requested scope.
+- Preserve existing and unrelated user changes.
+- Inspect `git status` and relevant diffs before cleanup or reverting anything.
+- Never discard or overwrite unrelated work.
+- Before any operation that may discard user changes, identify exactly what will be affected and obtain explicit approval. This includes potentially destructive uses of commands such as `git restore`.
+- Do not use destructive commands such as `git reset --hard`, `git clean -fd`, `git checkout .` or broad restore operations without explicit approval.
+- Keep deletions and overwrites narrowly scoped.
+- Ask for confirmation before irreversible or potentially unrecoverable operations.
+- Never delete the workspace root or paths whose purpose is unclear.
+- Do not modify unrelated files or generated user data.
