@@ -4,6 +4,8 @@
 
 Provide practical engineering guidelines for applying Object-Oriented Programming (OOP) and SOLID principles to create maintainable, testable, extensible, and understandable software.
 
+This reference focuses on domain design and object consistency: protecting cohesive responsibilities and business invariants within the software model. Validation for untrusted external input and persistent integrity enforcement belong to the application and persistence boundaries described in `security-and-reliability.md`.
+
 Apply these principles contextually. Do not introduce unnecessary abstractions, interfaces, inheritance hierarchies, or design patterns.
 
 ## Scope
@@ -158,6 +160,8 @@ Apply these principles contextually. Do not introduce unnecessary abstractions, 
 - Keep external contracts independent of internal domain and infrastructure implementation details.
 
 ## 4. Practical C# Design Guidance
+
+The guidance in this section is C#/.NET-specific. The preceding OOP and SOLID guidance is language-neutral and should be applied according to the project's conventions and runtime.
 
 - Use access modifiers intentionally to control visibility and protect object state.
 - Prefer constructor injection for required dependencies.
