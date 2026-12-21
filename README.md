@@ -1,36 +1,39 @@
 # Awesome AI
 
-**A practical, growing collection of AI skills, agents, instructions, and plugins.**
+**A growing collection of practical AI skills, agents, instructions, and plugins.**
 
-Explore reusable AI workflows, learn how they are put together, and contribute new capabilities for the tools and platforms you use.
+Explore reusable AI workflows, learn how they are built, and contribute capabilities for the tools and platforms you use.
 
-This repository is for people creating and sharing **AI agent skills**, **custom instructions**, **AI agents**, and **plugins**—from focused task helpers to larger, tool-enabled workflows. Each contribution should be understandable, useful, and easy to adapt.
+This repository is for people creating and sharing **AI agent skills**, **custom instructions**, **AI agents**, and **plugins**. Every contribution should have a focused purpose, clear setup requirements, realistic examples, and documented limitations.
 
 ## What you'll find here
 
-- **Skills** — focused, reusable workflows that help an AI assistant complete a particular task.
-- **Agents** — role- or task-specific assistants with a clear purpose and boundaries.
-- **Instructions** — reusable guidance that shapes how an AI assistant works in a project or context.
-- **Plugins and extensions** — integrations that package capabilities for a particular host or ecosystem.
-- **Examples and authoring guidance** — starting points for designing, documenting, and improving AI customizations.
+- **Skills** - reusable workflows that help an AI assistant complete a specific task.
+- **Agents** - role- or task-specific assistants with clear responsibilities and boundaries.
+- **Instructions** - guidance that shapes how an AI assistant behaves in a project or context.
+- **Plugins and extensions** - integrations that package capabilities for a particular host or ecosystem.
+- **Examples and authoring guidance** - starting points for designing, documenting, and improving AI customizations.
 
 Formats and installation paths vary between AI platforms. Contributions should identify their intended host and follow that platform's conventions rather than claiming universal compatibility.
 
 ## Browse the repository
 
-The collection currently includes:
+The repository currently contains the following skills:
 
-- [Skills](./skills/) — reusable task workflows, including the video transcription example below.
+| Skill | Purpose | Notable requirements |
+| --- | --- | --- |
+| [markdown-to-pdf](./skills/markdown-to-pdf/SKILL.md) | Convert Markdown, including tables, code blocks, and Mermaid diagrams, to PDF on Windows. | Node.js/npm and Microsoft Edge or Google Chrome |
+| [oop-clean-code-architect](./skills/oop-clean-code-architect/SKILL.md) | Apply strict object-oriented design and clean-code standards across languages and coding tasks. | A coding agent that supports reusable skill instructions |
+| [senior-engineer-pro](./skills/senior-engineer-pro/SKILL.md) | Provide context-driven senior engineering guidance for implementation, review, debugging, testing, and refactoring. | A coding agent that supports reusable skill instructions |
+| [video-transcript](./skills/video-transcript/SKILL.md) | Transcribe YouTube links or local media files to plain text while preserving the original spoken language. | Python 3.9+, ffmpeg, yt-dlp, and faster-whisper or openai-whisper |
 
-The project also welcomes contributions for **agents**, **custom instructions**, and **plugins**. These categories will be added as contributions arrive.
+Open a skill's `SKILL.md` file for its workflow, usage instructions, dependencies, and limitations.
 
-### Example: video transcript skill
-
-The [`video-transcript` skill](./skills/video-transcript/SKILL.md) demonstrates a focused workflow for creating a plain-text transcript from a YouTube link or local audio/video file. It keeps the original spoken language and documents its dependencies, usage, options, and limitations.
+The project also welcomes contributions for **agents**, **custom instructions**, and **plugins**. These categories will be added as content is contributed.
 
 ## Getting started
 
-1. Browse a category above and open the documentation for an item that interests you.
+1. Browse the skills above and open the documentation for an item that interests you.
 2. Check its stated platform, requirements, and usage instructions.
 3. Adapt it to your AI assistant or workflow, following the host's supported installation method.
 4. To contribute an improvement or a new item, read the [contribution guide](./CONTRIBUTING.md).
@@ -65,7 +68,7 @@ This is a guide to the intended organization, not a claim that every category al
 
 ## Search this collection
 
-Looking for an **AI skill repository**, **AI agent examples**, **custom AI instructions**, or **AI assistant plugins**? Start with the category folders and search for the task, tool, or platform you're interested in. Contributions should use precise titles and descriptions so people can understand what an item does before opening it.
+Looking for an **AI skill repository**, **AI agent examples**, **custom AI instructions**, or **AI assistant plugins**? Start with the skill folders and search for the task, tool, or platform you're interested in. Contributions should use precise titles and descriptions so people can understand what an item does before opening it.
 
 ## License
 
